@@ -24,3 +24,13 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+# Browser test output
+test-results/
+playwright-report/
+
+# Downloaded multilingual speech model
+.voice/
+
+# Local reference screenshots
+HisabSaathi-Screens/

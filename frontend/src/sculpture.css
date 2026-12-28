@@ -1,0 +1,325 @@
+.ledger-sculpture {
+  position: relative;
+  height: 340px;
+  margin-top: -110px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.sculpture-control {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 30px;
+}
+.sculpture-control:active {
+  cursor: grabbing;
+}
+.sculpture-control:focus-visible {
+  outline: 2px solid #008b7b;
+  outline-offset: -10px;
+}
+.sculpture-book {
+  position: absolute;
+  width: 64%;
+  height: 64%;
+  left: 18%;
+  top: 18%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(44deg + var(--tilt-x)))
+    rotateY(calc(-8deg + var(--tilt-y))) rotateZ(-14deg);
+  transition: transform 0.15s ease-out;
+}
+.sculpture-book * {
+  box-sizing: border-box;
+}
+.book-cover {
+  position: absolute;
+  inset: -8px;
+  background: linear-gradient(120deg, #07564a, #002e28);
+  border: 3px solid #bb974b;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 0 #01271f,
+    0 5px 0 #073f33,
+    0 8px 0 #00261f,
+    0 9px 0 #ba9a52;
+  transform: translateZ(-3px);
+}
+.book-cover:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #be9c55;
+  border-radius: 7px;
+}
+.book-spine {
+  position: absolute;
+  left: 47%;
+  top: -8px;
+  width: 6%;
+  height: calc(100% + 16px);
+  background: linear-gradient(90deg, #002c25, #347361, #00271f);
+  transform: translateZ(-2px);
+}
+.book-half {
+  position: absolute;
+  top: 0;
+  width: 49.6%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.book-left {
+  left: 0;
+  transform: rotateY(5deg);
+  transform-origin: right center;
+}
+.book-right {
+  right: 0;
+  transform: rotateY(-5deg);
+  transform-origin: left center;
+}
+.book-sheet {
+  position: absolute;
+  inset: 0;
+  background: #ecddbf;
+  border: 1px solid #c9b68e;
+  border-radius: 5px 8px 8px 5px;
+  box-shadow: 0 1px 0 #a48d63;
+}
+.book-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(100deg, #fff4d9 0%, #f5e8ce 80%, #d3be96 100%);
+  transform: translateZ(20px);
+  padding: 7% 9%;
+  box-shadow: inset 0 0 18px #b69b5c15;
+}
+.book-right .book-page {
+  background: linear-gradient(
+    90deg,
+    #c9b68f,
+    #f7ebd4 10%,
+    #fff4e1 90%,
+    #e5d4b3
+  );
+}
+.page-heading {
+  font:
+    italic 600 clamp(10px, 2.7cqw, 24px) Georgia,
+    serif;
+  color: #23443b;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.page-rule {
+  width: 38%;
+  height: 2px;
+  background: #1a8c76;
+  margin: 6% 0 10%;
+}
+.ledger-rule {
+  height: 12%;
+  display: flex;
+  border-bottom: 1px solid #b4a78c9c;
+}
+.ledger-rule i {
+  width: 52%;
+  border-right: 1px solid #c5b39477;
+}
+.ledger-rule i:first-child {
+  width: 22%;
+}
+.ledger-rule i:last-child {
+  border: 0;
+  width: 26%;
+}
+.page-number {
+  position: absolute;
+  bottom: 5%;
+  left: 48%;
+  font:
+    10px Georgia,
+    serif;
+  color: #9c8b6b;
+}
+.book-ribbon {
+  position: absolute;
+  left: 48%;
+  top: 85%;
+  height: 29%;
+  width: 4%;
+  background: linear-gradient(90deg, #ab6b07, #efb43c, #bd7d12);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  transform: translateZ(1px) rotateX(-12deg);
+  transform-origin: top;
+}
+.sculpture-pen {
+  position: absolute;
+  left: 43%;
+  top: 62%;
+  width: 48%;
+  height: 20px;
+  transform: translateZ(65px) rotateZ(19deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 9px 5px #44391b55);
+}
+.pen-body {
+  position: absolute;
+  inset: 0 15% 0 12%;
+  border-radius: 5px;
+  background: linear-gradient(
+    #002f2a,
+    #3b7a66 20%,
+    #0e5344 40%,
+    #002e24 70%,
+    #001f19
+  );
+  box-shadow: inset 0 1px #74937c;
+}
+.pen-tip {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 14%;
+  height: 18px;
+  background: linear-gradient(#f2d991, #b18428 50%, #654514);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.pen-tip:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 22%;
+  height: 6px;
+  background: #17241e;
+}
+.pen-band {
+  position: absolute;
+  left: 12%;
+  width: 3%;
+  height: 20px;
+  background: linear-gradient(#f9e5ad, #bd923d, #6c4e13);
+}
+.pen-cap {
+  position: absolute;
+  right: 0;
+  width: 18%;
+  height: 20px;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(
+    #b9974a,
+    #ffe5a3 20%,
+    #d8ab53 45%,
+    #765017 85%,
+    #bb9140
+  );
+  border-left: 3px solid #efcd78;
+}
+.pen-clip {
+  position: absolute;
+  right: 5%;
+  top: 1px;
+  width: 24%;
+  height: 4px;
+  border-radius: 5px;
+  background: #e9c779;
+  box-shadow: 0 2px 2px #002a22;
+}
+.sculpture-shadow {
+  position: absolute;
+  left: 17%;
+  right: 10%;
+  top: 25%;
+  height: 65%;
+  border-radius: 45%;
+  background: #3c331f38;
+  filter: blur(22px);
+  transform: rotate(-12deg) scaleY(0.6);
+}
+.sculpture-hint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: #7b7d6f;
+  pointer-events: none;
+}
+.sculpture-compact {
+  position: absolute;
+  right: 5%;
+  top: 20px;
+  width: 45%;
+  height: 170px;
+  margin: 0;
+}
+.sculpture-compact .sculpture-book {
+  width: 54%;
+  left: 23%;
+  height: 62%;
+  top: 20%;
+}
+.sculpture-compact .page-heading {
+  font-size: 14px;
+}
+.sculpture-compact .sculpture-pen {
+  height: 12px;
+  transform: translateZ(55px) rotateZ(19deg) scaleY(0.7);
+}
+@media (max-width: 1000px) {
+  .ledger-sculpture {
+    margin: 0;
+    height: 280px;
+  }
+  .sculpture-compact {
+    display: none;
+  }
+  .sculpture-book {
+    width: 70%;
+    left: 15%;
+    height: 75%;
+    top: 10%;
+  }
+  .sculpture-pen {
+    transform: translateZ(55px) rotateZ(19deg) scaleY(0.75);
+  }
+}
+@media (max-width: 500px) {
+  .ledger-sculpture {
+    height: 220px;
+  }
+  .sculpture-book {
+    width: 78%;
+    left: 11%;
+    height: 70%;
+    top: 12%;
+  }
+  .sculpture-hint {
+    font-size: 10px;
+  }
+  .page-heading {
+    font-size: 13px;
+  }
+  .sculpture-pen {
+    transform: translateZ(55px) rotateZ(19deg) scaleY(0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-book {
+    transition: none;
+  }
+}
+@media print {
+  .ledger-sculpture {
+    display: none;
+  }
+}

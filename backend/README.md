@@ -1,11 +1,6 @@
-# Backend (Planned)
+# HisabSaathi API
 
-This directory is reserved for the future **Python FastAPI + SQLite + Gemini API** backend.
+Run the frontend and this Express service together from the repository root with `npm run dev`. The root [setup guide](../README.md) documents the provider configuration, offline behavior and test commands.
 
-It is intentionally empty during the frontend-first review phase. Once the UI is approved, planned modules include:
-
-- `main.py` — FastAPI app and CORS configuration
-- `database.py` — SQLite connection and schema setup
-- `models.py` — Customer, Transaction, and Payment models
-- `services/ai_parser.py` — Gemini API integration for Hindi/Hinglish transaction extraction
-- `routes/` — REST endpoints consumed by `frontend/`
+- `POST /api/transcribe` accepts a JSON object containing an audio MIME type and base64 data and returns a transcript.
+- `POST /api/extract` accepts a text statement or supported bill image and returns a schema-validated draft proposal.

@@ -1,0 +1,39 @@
+{
+  "name": "hisabsaathi",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "build": "npm run typecheck && vite build --config frontend/vite.config.js frontend",
+    "start": "tsx backend/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "dev:watch": "tsx backend/server.ts --dev",
+    "voice:setup": "python3 scripts/setup-voice.py"
+  },
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "tsx": "^4.19.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "fake-indexeddb": "^6.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
