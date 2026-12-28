@@ -1,18 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { api } from "../backend/api";
 export default defineConfig({
   plugins: [
     react(),
-    {
-      name: "bookkeeping-api",
-      configureServer(server) {
-        server.middlewares.use(api);
-      },
-      configurePreviewServer(server) {
-        server.middlewares.use(api);
-      },
-    },
     {
       name: "offline-shell",
       generateBundle(_, bundle) {
